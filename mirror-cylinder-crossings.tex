@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{mathtools}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\J}{\mathcal J}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\atdef}[1]{\phantomsection\label{d:#1}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{3em}
+\title{A seventh-power bound for mirror trajectories on even cylinders}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a cylinder of circumference $2n$, the probability of a crossing of $N$ columns is at most $6\exp(-c_p N/n^7)$ for both Lorentz and Manhattan mirrors at any fixed density strictly between zero and one. We obtain the bound by reflecting a crossing matching and counting switches at the last barrier visited by a reconnected path.
+\end{abstract}
+\section{Introduction}\label{sec:s1}
+What length suffices to confine trajectories on an even cylinder? Li \cite{Li} gives a tenth-power bound for both models. Ryan \cite{R} treats low densities. We retain Li's crossing and switching strategy and count the cost of removing paths according to how many survive.
+\leavevmode\phantomsection\label{def:r0}%
+On $\Z\times(\Z/2n\Z)$, $n\ge2$, sites have independent states. With probability $1-p$ pair opposite half-edges. Otherwise pair north with east and south with west, or north with west and south with east. For Lorentz mirrors the two turns are equiprobable. For Manhattan mirrors use the first turn on even coordinate difference and the other on odd. Orient even rows east, odd rows west, even columns south and odd columns north. Then each permitted passage connects an input to an output.
+
+\leavevmode\phantomsection\label{def:r1}%
+Cut out columns $1,\ldots,N$ retaining incident horizontal boundary edges. Pairings partition the edges into cycles and paths between ports. Let $T(N)$ be the left ports connected to the right, counting only rightward departures in the directed model, and $D_N=|T(N)|$. For Manhattan let $U(N)$ be left arrivals from the right. Port balance gives $|U(N)|=D_N$. Both sets decrease under extension. In the undirected case $D_N$ is even.
+\begin{theorem}
+\leavevmode\phantomsection\label{def:r3}%
+For $0<p<1$, $\Pr(D_N>0)\le6\exp(-c_p N/n^7)$, where for Lorentz mirrors one may take $c_p=c p^2(1-p)^2$ with universal $c>0$. Escape from column zero beyond $[-N,N]$ has at most twice this bound.
+\end{theorem}
+Indeed escape forces a crossing on one side, with reverse crossings also counted by port balance.
+\section{A planar alternative}\label{sec:s2}
+\leavevmode\phantomsection\label{def:r4}%
+Let $\mathcal C_r$ be a bottom-to-top crossing inside $[1,100r]\times[1,r]$ in the plane, ignoring orientation. Set $\eps=16^{-9}/4$. We recall the crossing argument of \cite{Li}. If $\Pr(\mathcal C_r)\le\eps$, then the probability that any path through $[-1,1]^2$ leaves $[-m,m]^2$ is at most $8\,2^{-m/(50r)}$ for $m\ge150r$.
+
+\leavevmode\phantomsection\label{def:r6}%
+Call $z\in(50r\Z)^2$ bad if a segment runs from sup distance at most $36r$ to beyond $40r$. Up to first exit this is local. A top exit crosses a translated rectangle with lower boundary at height $37r+e$ relative to the center, where $e\in\{0,1\}$ makes the shift even. Use horizontal shift $-50r$. Take the last entry before traversing the strip. For bottom exit use vertical shift $-38r$, and for lateral exits interchange coordinates. These transformations preserve both laws. Thus bad probability is at most $4\eps$.
+
+Start at zero and recenter at a nearest grid point upon each exit. Consecutive centers are neighbors including diagonals, and the new distance is at most $25r$. Before escape the last completed bad center has distance at least $m-91r$.
+\leavevmode\phantomsection\label{def:r7}%
+Loop erasure gives $J\ge m/(50r)-1$ bad vertices. Greedy deletion of at most nine neighbors including the chosen point gives $J/9$ or more independent tests. Summing $8^J(4\eps)^{J/9}=2^{-J}$ gives the assertion.
+
+We say that the \emph{small-crossing alternative} holds, for a given model and density, if there is an $r$, independent of $n$, with $\Pr(\mathcal C_r)\le\eps$. The estimate just proved then gives exponential decay in $m$ for the probability that a path through $[-1,1]^2$ leaves $[-m,m]^2$.
+
+For Lorentz mirrors the odd-cylinder argument of Kozma and Sidoravicius \cite{KS} rules this out. On circumference $2m+1$ closed paths use even numbers of the horizontal edges across a fixed cut. Some edge belongs to an unbounded trajectory, so by symmetry the central edge does so with probability at least $1/(2m+1)$. Coupling the rows to the planar square until exit transfers this lower bound, contradicting exponential decay.
+
+For Manhattan mirrors if the small-crossing alternative holds, a crossing of $2n$ columns forces escape from radius $n-2$ around an initial site. The square embeds in the cylinder and a parity-preserving translation puts the start in $[-1,1]^2$. The union over $2n$ sites has probability below half for large $n$ by the planar estimate. Independent consecutive blocks give the required exponential bound. For the remaining finitely many sizes a fully mirrored column reflects all entrants back, with probability $p^{2n}$.
+\section{Winding cycles}\label{sec:s3}
+\leavevmode\phantomsection\label{def:r8}%
+Assume now $\Pr(\mathcal C_n)>\eps$. Partition into slabs of $100n$ columns. In the lower half let $M$ be the pairs of columns joined from bottom to top. In the upper half let $M'$ record top to bottom. These are independent partial matchings since seam edges are deterministic ports. Reflection $y\mapsto2n+1-y$ swaps turn types and flips parity. Thus their laws agree.
+\leavevmode\phantomsection\label{def:r9}%
+Select the lexicographically first pair on nonemptiness. If the selection probabilities are $p_{ij}$, agreement has probability
+\[
+ \sum p_{ij}^2\ge(\sum p_{ij})^2/(100n)^2\ge\beta=\eps^2/(100n)^2 .
+\]
+\leavevmode\phantomsection\label{def:r10}%
+The corresponding paths concatenate to a closed trajectory $\Gamma$ winding once. Decomposition into simple lattice cycles leaves one of nonzero winding, so every lattice path through the slab meets a site of $\Gamma$. Call such a slab good.
+\section{Removing crossings}\label{sec:s4}
+\leavevmode\phantomsection\label{def:r11}%
+Expose $a$ columns ending on a slab boundary. Initially all $2n$ ports survive, or $n$ directed departures. Suppose $d=D_a>0$. Add $K$ fresh slabs, $\ell=100nK$. Let $A$ mean no loss and $B$ a loss of exactly two ports, or one departure in the directed case. Write $c$ for the maximum ratio of site probabilities, at most $2/(p(1-p))$.
+
+\leavevmode\phantomsection\label{def:r13}%
+On $A$ take two surviving paths, one of each orientation in the directed model. In a good slab take the first sites $u_1,u_2$ where the paths meet its chosen cycle, tracing both from the left. They differ since a cycle leaves at most one passage at a site. Cut both paths and the cycle there. Join the left prefixes by one cycle arc to form $Q$ and the right suffixes by the other. This changes both pairings. In the directed case use the arc leaving the rightward path and arriving at the leftward path, so both changes respect the arrows. Other components remain unchanged. Neither prefix can already have passed the slab since the cycle separates. Thus the rightmost slab touched by $Q$ is exactly the chosen one.
+
+\leavevmode\phantomsection\label{def:r14}%
+On $A$ with at least $G$ good slabs this gives at least $Gd^2/4$ distinct outputs in $B$. Different path pairs give different first sites, and the changed sites determine the slab. Conversely the past and the output identify both lost ports by set difference, using $U$ for the reverse arrival. These ports identify $Q$, hence the slab. It has $200n^2$ sites, giving at most $2(200n^2)^2$ preimages by choosing two sites and at most four old pairings. With probabilities conditional only on the past,
+\[
+ (Gd^2/4)\Pr(A,\ \text{at least }G\text{ good})\le
+ 80000c^2n^4\Pr(B).
+\]
+Take $G=\lceil1280000c^2 n^4/d^2\rceil$, $K=\lceil2G/\beta\rceil$. Independence given the past gives probability at most $\exp(-G/4)<0.1$ of too few good slabs by Chernoff. No independence conditional on $A$ was used. Thus $\Pr(A)\le0.1+(1-\Pr(A))/4<1/2$.
+\section{Summing the waiting times}\label{sec:s5}
+\leavevmode\phantomsection\label{def:r15}%
+The extension length at count $d$ is at most $\Lambda/d^2$ with $\Lambda=Cc^2n^7$. Repeat until the count vanishes at width $\tau$. Conditional on reaching each count, the number of trials there is dominated by a geometric variable of parameter $1/2$ on the positive integers. Iterating the conditional moment bound over decreasing counts, skipping any omitted counts, gives for $\theta=1/(4\Lambda)$
+\[
+ \E e^{\theta\tau}\le\prod_{d=1}^{2n}(2e^{-1/(4d^2)}-1)^{-1}
+ \le \exp(\pi^2/6)<6 .
+\]
+Indeed $-\log(2e^{-x}-1)\le4x$ on $[0,1/4]$ by convexity and the endpoint values. Survival at $N$ forces $\tau>N$, proving the theorem by Markov's inequality.
+\section{Open problems}\label{sec:s6}
+Can geometry improve on the common-pair probability for these matchings? What is the correct growth scale at fixed density?
+
+\clearpage\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper and the program \texttt{code/check.py} are at \url{https://github.com/yspennstate/mirror-cylinder-crossings}. No data set is used. The accompanying script \texttt{code/check.py} checks small-cylinder switches and the crossing matchings. The proofs do not depend on it. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo,Atlas}.\par\endgroup
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+Claude (Anthropic) contributed the mathematical arguments and the first draft. OpenAI Codex re-derived the main argument, checked the references and prepared the final text. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Li} L. Li. Polynomial bound for the localization length of Lorentz mirror model on the 1D cylinder. \arx{2010.05900}.
+\bibitem{KS} G. Kozma and V. Sidoravicius. Lower bound for the escape probability in the Lorentz mirror model on the lattice. \arx{1311.7437}.
+\bibitem{R} K. Ryan. The Manhattan and Lorentz mirror models, a result on the cylinder with low density of mirrors. \arx{2010.03609}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{Atlas} Y. Shmalo, \emph{Math Brain research atlas}. \url{https://yspennstate.github.io/math-brain/}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$n,p$ & Half circumference and mirror probability. & \mbox{\hyperref[sec:s1]{\S\ref*{sec:s1}}} & \mbox{\hyperref[def:r0]{p.~\pageref*{def:r0}}}\\[4pt]
+$\Z$ & The integers. & \mbox{\hyperref[sec:s1]{\S\ref*{sec:s1}}} & \mbox{\hyperref[def:r0]{p.~\pageref*{def:r0}}}\\[4pt]
+$N$ & Window width in columns. & \mbox{\hyperref[sec:s1]{\S\ref*{sec:s1}}} & \mbox{\hyperref[def:r1]{p.~\pageref*{def:r1}}}\\[4pt]
+$T(N),U(N),D_N$ & Surviving left ends, reverse arrivals and crossing count. & \mbox{\hyperref[sec:s1]{\S\ref*{sec:s1}}} & \mbox{\hyperref[def:r1]{p.~\pageref*{def:r1}}}\\[4pt]
+$c_p$ & Density-dependent exponential rate. & \mbox{\hyperref[sec:s1]{\S\ref*{sec:s1}}} & \mbox{\hyperref[def:r3]{p.~\pageref*{def:r3}}}\\[4pt]
+$n^7$ & Seventh power of the half circumference, the length scale. & \mbox{\hyperref[sec:s1]{\S\ref*{sec:s1}}} & \mbox{\hyperref[def:r3]{p.~\pageref*{def:r3}}}\\[4pt]
+$r,\eps,\mathcal C_r$ & Rectangle height, threshold and vertical crossing event. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r4]{p.~\pageref*{def:r4}}}\\[4pt]
+$m$ & Escape radius. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r4]{p.~\pageref*{def:r4}}}\\[4pt]
+$z$ & Grid center. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r6]{p.~\pageref*{def:r6}}}\\[4pt]
+$e$ & Parity shift, $0$ or $1$. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r6]{p.~\pageref*{def:r6}}}\\[4pt]
+$J$ & Number of bad vertices in the erased path. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r7]{p.~\pageref*{def:r7}}}\\[4pt]
+$M,M'$ & Reflected port matchings. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r8]{p.~\pageref*{def:r8}}}\\[4pt]
+$y$ & Row coordinate under the reflection. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r8]{p.~\pageref*{def:r8}}}\\[4pt]
+$p_{ij},\beta$ & Pair selection probabilities and agreement bound. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r9]{p.~\pageref*{def:r9}}}\\[4pt]
+$\Gamma$ & Winding barrier trajectory. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r10]{p.~\pageref*{def:r10}}}\\[4pt]
+$a,d,\ell,A,B$ & Past width, survivor count, extension and two endpoint events. & \mbox{\hyperref[sec:s4]{\S\ref*{sec:s4}}} & \mbox{\hyperref[def:r11]{p.~\pageref*{def:r11}}}\\[4pt]
+$K,c$ & Slab count and largest probability ratio. & \mbox{\hyperref[sec:s4]{\S\ref*{sec:s4}}} & \mbox{\hyperref[def:r11]{p.~\pageref*{def:r11}}}\\[4pt]
+$u_1,u_2,Q$ & Switching sites and new left-to-left path. & \mbox{\hyperref[sec:s4]{\S\ref*{sec:s4}}} & \mbox{\hyperref[def:r13]{p.~\pageref*{def:r13}}}\\[4pt]
+$G$ & Good slab threshold. & \mbox{\hyperref[sec:s4]{\S\ref*{sec:s4}}} & \mbox{\hyperref[def:r14]{p.~\pageref*{def:r14}}}\\[4pt]
+$d^2,n^2,n^4,c^2$ & Powers in the switching estimate. & \mbox{\hyperref[sec:s4]{\S\ref*{sec:s4}}} & \mbox{\hyperref[def:r14]{p.~\pageref*{def:r14}}}\\[4pt]
+$\Lambda,\tau,\theta$ & Length scale, stopping width and exponential parameter. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r15]{p.~\pageref*{def:r15}}}\\[4pt]
+$C$ & Large absolute constant in the length scale. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r15]{p.~\pageref*{def:r15}}}\\[4pt]
+$\E,e^{\theta\tau}$ & Expectation and exponential moment. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r15]{p.~\pageref*{def:r15}}}\\[4pt]
+$e^{-1/(4d^2)},\pi^2$ & Factor and constant in the product bound. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r15]{p.~\pageref*{def:r15}}}\\[4pt]
+$x,e^{-x}$ & Variable of the elementary inequality. & \mbox{\hyperref[sec:s5]{\S\ref*{sec:s5}}} & \mbox{\hyperref[def:r15]{p.~\pageref*{def:r15}}}\\[4pt]
+\bottomrule
+\end{longtable}
+\end{document}
